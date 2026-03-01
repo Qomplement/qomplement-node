@@ -1,0 +1,29 @@
+{
+  "name": "qomplement",
+  "version": "0.1.0",
+  "description": "Node.js SDK for the Qomplement StructDatafy API — extract structured data from documents and fill forms with AI.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["qomplement", "ocr", "document", "extraction", "pdf", "excel", "ai", "structdatafy"],
+  "author": "Andres Garza <andres@qomplement.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Qomplement/qomplement-node.git"
+  },
+  "homepage": "https://docs.qomplement.com",
+  "bugs": {
+    "url": "https://github.com/Qomplement/qomplement-node/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
