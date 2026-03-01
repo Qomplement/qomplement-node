@@ -135,12 +135,12 @@ export class Qomplement {
 
     if (resp.status === "processing" && wait) {
       const result = await this.waitForJob(resp.id);
-      return this.downloadFillResult(resp.id, "pdf", result);
+      return this.downloadFillResult(resp.id, "pdf", result) as Promise<FillPDFResult>;
     } else if (resp.status === "processing") {
       return { id: resp.id, type: "fill_pdf", status: "processing", createdAt: resp.created_at } as Job;
     }
 
-    return this.downloadFillResult(resp.id, "pdf", resp.result);
+    return this.downloadFillResult(resp.id, "pdf", resp.result) as Promise<FillPDFResult>;
   }
 
   // ------------------------------------------------------------------
@@ -181,12 +181,12 @@ export class Qomplement {
 
     if (resp.status === "processing" && wait) {
       const result = await this.waitForJob(resp.id);
-      return this.downloadFillResult(resp.id, "excel", result);
+      return this.downloadFillResult(resp.id, "excel", result) as Promise<FillExcelResult>;
     } else if (resp.status === "processing") {
       return { id: resp.id, type: "fill_excel", status: "processing", createdAt: resp.created_at } as Job;
     }
 
-    return this.downloadFillResult(resp.id, "excel", resp.result);
+    return this.downloadFillResult(resp.id, "excel", resp.result) as Promise<FillExcelResult>;
   }
 
   // ------------------------------------------------------------------
@@ -331,9 +331,9 @@ export class Qomplement {
         throw new Error(`File not found: ${file}`);
       }
       const buffer = fs.readFileSync(file);
-      return { blob: new Blob([buffer]), filename: path.basename(file) };
+      return { blob: new Blob([new Uint8Array(buffer)]), filename: path.basename(file) };
     } else {
-      return { blob: new Blob([file]), filename: defaultName || "file" };
+      return { blob: new Blob([new Uint8Array(file)]), filename: defaultName || "file" };
     }
   }
 
